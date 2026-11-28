@@ -1,0 +1,66 @@
+﻿@model UpdatePlanViewModel
+
+@{
+    ViewBag.Title = "Edit Plan";
+}
+<header class="topbar">
+    <button class="burger" type="button" data-nav-toggle aria-label="Open menu"><i class="bi bi-list"></i></button>
+    <div class="crumbs">
+        <a asp-controller="Home"><i class="bi bi-house-door"></i></a>
+        <span class="sep">/</span>
+        <!-- BACKEND: Current page name -->
+        <span class="here">@ViewData["Title"]</span>
+    </div>
+    <div class="topbar-right">
+        <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
+        <span class="date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("dddd, d MMM yyyy")</span>
+    </div>
+</header>
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit plan</h1>
+        <p class="page-sub">Changes apply to new memberships only.</p>
+    </div>
+</div>
+
+
+<form asp-action="Edit" method="post" class="card-r form-card">
+<div  asp-validation-summary="ModelOnly" class="form-alert"></div>
+    <div class="form-section">
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="PlanName"></label>
+                <input asp-for="PlanName" class="input-r" readonly />
+                <div class="field-hint">Plan names can't be changed.</div>
+            </div>
+            <div class="field">
+                <label asp-for="Price"></label>
+                <div class="input-group-r">
+                    <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
+                    <span class="addon">EGP</span>
+                </div>
+                <span asp-validation-for="Price" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DurationDays"></label>
+                <div class="input-group-r">
+                    <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
+                    <span class="addon">days</span>
+                </div>
+                <span asp-validation-for="DurationDays" class="field-error"></span>
+            </div>
+         
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="4"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
+    </div>
+</form>
+

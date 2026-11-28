@@ -1685,6 +1685,22 @@ textarea.input-r {
 .hidden {
     display: none !important;
 }
+/* Fix main content position */
+.container {
+    margin-left: var(--sidebar-w);
+    width: calc(100% - var(--sidebar-w));
+    max-width: none;
+    padding: 0;
+}
+
+.main {
+    margin-left: 0;
+    width: 100%;
+}
+
+.content {
+    max-width: none;
+}
 
 /* ---------- Responsive ---------- */
 
@@ -1701,6 +1717,11 @@ textarea.input-r {
 @media (max-width: 900px) {
     .sidebar {
         transform: translateX(-100%);
+
+        .container {
+            margin-left: 0;
+            width: 100%;
+        }
     }
 
     body.nav-open .sidebar {
