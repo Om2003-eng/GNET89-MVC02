@@ -49,6 +49,7 @@ namespace GymMangementSystem.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("varchar");
 
                     b.Property<int>("Gender")

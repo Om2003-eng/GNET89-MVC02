@@ -10,7 +10,7 @@ namespace GymMangementSystem.Configurations
         {
             builder.Property(p => p.Name).HasColumnType("varchar").HasMaxLength(50).IsRequired();
             builder.Property(p => p.Phone).HasColumnType("varchar").HasMaxLength(11).IsRequired();
-            builder.Property(p => p.Email).HasColumnType("varchar").IsRequired();
+            builder.Property(p => p.Email).HasColumnType("varchar").HasMaxLength(100).IsRequired();
             builder.HasIndex(p => p.Email).IsUnique();
 
             builder.ComplexProperty(p => p.Address, s => s.IsRequired());

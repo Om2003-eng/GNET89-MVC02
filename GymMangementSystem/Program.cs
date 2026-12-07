@@ -1,6 +1,9 @@
 using GymMangementSystem.Data;
+using GymMangementSystem.Profiles;
 using GymMangementSystem.Respiratories.Classes;
 using GymMangementSystem.Respiratories.Interfaces;
+using GymMangementSystem.Services.Classes;
+using GymMangementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +14,10 @@ builder.Services.AddControllersWithViews(options=>
 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<IPlanService, PlanService>();
+builder.Services.AddAutoMapper(config => { config.AddProfile(new MappingProfile()); });
 builder.Services.AddDbContext<GymDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
